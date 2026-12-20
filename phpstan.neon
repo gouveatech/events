@@ -1,0 +1,11 @@
+parameters:
+    level: max
+    scanFiles:
+        - phpstan/optional-core.php
+    paths:
+        - src
+        - tests
+        - examples
+        - benchmarks
+        - scripts
+    tmpDir: .phpstan-cache
