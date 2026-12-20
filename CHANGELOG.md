@@ -1,6 +1,6 @@
 # Changelog
 
-This project follows Keep a Changelog conventions. It has not published a stable release.
+This project follows Keep a Changelog conventions. Version `v0.1.0` has a stable GitHub Release; initial Packagist registration is pending.
 
 ## [0.1.0] - 2026-12-20
 
