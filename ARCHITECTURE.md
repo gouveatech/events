@@ -26,7 +26,7 @@ An application can still create a captive dependency by registering a closure or
 
 Nested dispatch is allowed because listeners can legitimately publish a related domain event. A configurable depth limit prevents unbounded direct or indirect recursion. The limit is per Fiber and is restored in `finally`, including after listener exceptions. The default is 64; values from 1 through 4096 are accepted.
 
-Listener exceptions are not caught or converted. The dispatcher does not continue after an exception. A service resolution failure occurs while the provider builds the listener snapshot, before the dispatcher invokes any listener from that snapshot.
+Listener exceptions are not caught or converted. The dispatcher does not continue after an exception. Service references are resolved lazily, when dispatch reaches their position in the snapshot. A resolution failure therefore stops the dispatch at that listener: earlier listeners have already run and later ones never run. The matching descriptors for each concrete event class are cached per registry (at most 256 classes) and the cache is cleared on every registration or removal; the cache holds no listener objects or service instances.
 
 ## Integration and deferred work
 

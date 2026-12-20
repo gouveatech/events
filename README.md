@@ -60,7 +60,7 @@ Direct listener objects and closures are retained by the registry. Do not put re
 
 ## Benchmarks and checks
 
-Run `composer benchmark -- 20000` to emit JSON measurements for empty, class, interface, 1/10/100-listener, priority, stoppable, and repeated dispatch cases plus registry memory. Results depend on the machine and PHP build; no cross-framework performance claim is made.
+Run `composer benchmark -- 20000` to emit JSON measurements for empty, class, interface, 1/10/100-listener, priority, stoppable, unrelated-listener (1,000 registrations for another event), and repeated dispatch cases plus registry memory. Results depend on the machine and PHP build; no cross-framework performance claim is made.
 
 Run the complete local checks with:
 

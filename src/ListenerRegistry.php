@@ -15,10 +15,16 @@ use Psr\EventDispatcher\ListenerProviderInterface;
 /** An instance-scoped, explicit PSR-14 listener registry. */
 final class ListenerRegistry implements ListenerProviderInterface
 {
+    private const MATCH_CACHE_LIMIT = 256;
+
     /** @var list<ListenerEntry> */
     private array $entries = [];
     /** @var array<int, string> registration ID => validated callable signature key */
     private array $serviceSignatureKeys = [];
+    /** @var array<int, true> IDs of registrations that are still registered and reference a service */
+    private array $liveServiceIds = [];
+    /** @var array<class-string, list<ListenerEntry>> matching entries per concrete event class; cleared on every change */
+    private array $matchCache = [];
     private int $nextId = 1;
     private bool $frozen = false;
 
@@ -56,7 +62,10 @@ final class ListenerRegistry implements ListenerProviderInterface
         $this->assertMutable();
         /** @var list<array{ListenerSubscription, string}> $prepared */
         $prepared = [];
-        foreach ($subscriber->subscriptions() as $subscription) {
+        foreach (self::declarationsOf($subscriber) as $subscription) {
+            if (!$subscription instanceof ListenerSubscription) {
+                throw new ListenerRegistrationException('A subscriber must yield only ListenerSubscription objects.');
+            }
             self::assertEventType($subscription->eventType);
             if ($subscription->isServiceReference()) {
                 self::assertServiceReference((string) $subscription->serviceId, (string) $subscription->method);
@@ -93,7 +102,8 @@ final class ListenerRegistry implements ListenerProviderInterface
         foreach ($this->entries as $index => $entry) {
             if ($entry->id === $registrationId) {
                 array_splice($this->entries, $index, 1);
-                unset($this->serviceSignatureKeys[$registrationId]);
+                $this->matchCache = [];
+                unset($this->serviceSignatureKeys[$registrationId], $this->liveServiceIds[$registrationId]);
 
                 return true;
             }
@@ -164,13 +174,20 @@ final class ListenerRegistry implements ListenerProviderInterface
     /** @return iterable<callable> */
     public function getListenersForEvent(object $event): iterable
     {
-        $entries = $this->entries;
-        $matching = [];
-        foreach ($entries as $entry) {
-            $eventType = $entry->eventType;
-            if ($event instanceof $eventType) {
-                $matching[] = $entry;
+        $class = $event::class;
+        $matching = $this->matchCache[$class] ?? null;
+        if ($matching === null) {
+            $matching = [];
+            foreach ($this->entries as $entry) {
+                $eventType = $entry->eventType;
+                if ($event instanceof $eventType) {
+                    $matching[] = $entry;
+                }
             }
+            if (count($this->matchCache) >= self::MATCH_CACHE_LIMIT) {
+                $this->matchCache = [];
+            }
+            $this->matchCache[$class] = $matching;
         }
 
         return $this->resolveSnapshot($matching, $event, $this->resolver);
@@ -211,12 +228,27 @@ final class ListenerRegistry implements ListenerProviderInterface
                         previous: $failure,
                     );
                 }
-                if ($signatureKey !== null) {
+                if ($signatureKey !== null && isset($this->liveServiceIds[$entry->id])) {
                     $this->serviceSignatureKeys[$entry->id] = $signatureKey;
                 }
             }
             yield $listener;
         }
+    }
+
+    /**
+     * Untrusted-shape read of a subscriber: its items are validated before use.
+     *
+     * @return list<mixed>
+     */
+    private static function declarationsOf(EventSubscriberInterface $subscriber): array
+    {
+        $items = [];
+        foreach ($subscriber->subscriptions() as $item) {
+            $items[] = $item;
+        }
+
+        return $items;
     }
 
     private function insert(
@@ -237,6 +269,10 @@ final class ListenerRegistry implements ListenerProviderInterface
             }
         }
         array_splice($this->entries, $position, 0, [$entry]);
+        $this->matchCache = [];
+        if ($serviceId !== null) {
+            $this->liveServiceIds[$id] = true;
+        }
 
         return $id;
     }

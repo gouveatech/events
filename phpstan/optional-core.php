@@ -82,3 +82,17 @@ interface ServiceProvider
 
     public function shutdown(\GouveaTech\Core\Application\Application $application): void;
 }
+
+namespace GouveaTech\Core\Exception;
+
+class ContainerException extends \RuntimeException
+{
+}
+
+final class ScopeNotActiveException extends ContainerException
+{
+}
+
+final class NotFoundException extends ContainerException
+{
+}

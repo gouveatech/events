@@ -22,8 +22,9 @@ The package trusts the caller that dispatches an object and the application code
 | Malformed listener signature | Callable shape and event type are checked during registration; resolved service callables are checked before invocation | Keep event and listener contracts in source control and run tests |
 | Listener failure is hidden | Listener exceptions propagate unchanged and stop the dispatch | Handle failures at an application boundary; do not assume later listeners ran |
 | Introspection leaks captured values | `describe()` returns metadata, not callable objects or closure captures | Avoid secrets in service IDs and event type names; do not expose stack traces publicly |
-| Memory grows with listener registrations | No static registry or event-class cache; removal and freeze are available | Bound dynamic registration and create a registry per application configuration, not per event |
-| Fiber interleaving corrupts recursion accounting | Depth is stored per Fiber in a `WeakMap` | Listener objects themselves must be safe for the scope in which they are registered |
+| Memory grows with listener registrations | No static registry; the per-registry match cache holds at most 256 event classes, stores only registration descriptors, and is cleared on every change; removal and freeze are available | Bound dynamic registration and create a registry per application configuration, not per event |
+| Fiber interleaving corrupts recursion accounting | Depth is stored per Fiber in a `WeakMap`; entries disappear with the Fiber | Listener objects themselves must be safe for the scope in which they are registered |
+| Recursion through newly created Fibers escapes the depth limit | None possible: PHP exposes no parent-Fiber relationship, so a Fiber started by a listener begins with its own depth (proven by `AdversarialAuditTest`) | Do not start a Fiber that re-dispatches the same event from inside a listener; bound such patterns in the application |
 
 ## Known limits
 

@@ -102,7 +102,9 @@ final class ListenerSignature
                 return $name === 'mixed' || $name === 'object';
             }
 
-            $declaringClass = $callable instanceof ReflectionMethod ? $callable->getDeclaringClass() : null;
+            $declaringClass = $callable instanceof ReflectionMethod
+                ? $callable->getDeclaringClass()
+                : $callable->getClosureScopeClass();
             if ($name === 'self' || $name === 'static') {
                 $name = $declaringClass?->getName() ?? $name;
             } elseif ($name === 'parent') {

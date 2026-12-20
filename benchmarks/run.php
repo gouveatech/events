@@ -16,6 +16,10 @@ final class BenchEvent implements BenchMarker
 {
 }
 
+final class BenchOtherEvent
+{
+}
+
 final class BenchStoppableEvent implements StoppableEventInterface
 {
     private bool $stopped = false;
@@ -51,9 +55,19 @@ $buildCase = static function (string $name) use (&$count): array {
         'hundred', 'priority', 'stoppable' => 100,
         'interface' => 1,
         'class' => 1,
+        'unrelated' => 1,
         default => throw new InvalidArgumentException("Unknown case '{$name}'."),
     };
-    if ($name === 'interface') {
+    if ($name === 'unrelated') {
+        // 1,000 listeners for another event type must not slow down dispatch of this event.
+        for ($index = 0; $index < 1000; $index++) {
+            $registry->addListener(BenchOtherEvent::class, static function (BenchOtherEvent $event): void {
+            });
+        }
+        $registry->addListener(BenchEvent::class, static function (BenchEvent $event) use (&$count): void {
+            $count++;
+        });
+    } elseif ($name === 'interface') {
         $registry->addListener(BenchMarker::class, static function (BenchMarker $event) use (&$count): void {
             $count++;
         });
@@ -84,7 +98,7 @@ $buildCase = static function (string $name) use (&$count): array {
     ];
 };
 
-$names = ['none', 'one', 'ten', 'hundred', 'class', 'interface', 'priority', 'stoppable', 'repeated'];
+$names = ['none', 'one', 'ten', 'hundred', 'class', 'interface', 'priority', 'stoppable', 'unrelated', 'repeated'];
 $results = [];
 foreach ($names as $name) {
     $caseName = $name === 'repeated' ? 'hundred' : $name;
