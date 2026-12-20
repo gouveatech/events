@@ -1,9 +1,9 @@
 # GT-FRAMEWORK-009 — Events v0.1.0 candidate
 
-> **Retomada:** The synchronous PSR-14 package, optional Core provider, examples, tests, benchmarks, and documentation are implemented.
+> **Retomada:** The synchronous PSR-14 package, optional Core provider, examples, tests, benchmarks, and documentation are implemented and pushed.
 > **Decisions:** Registries are instance-scoped; priorities are stable; Core service listeners resolve within the active scope; dispatch remains synchronous.
-> **Blocker:** The first GitHub Actions run is pending the authorized initial push.
-> **Next:** Finish Code Audit, commit and push to `main`, then record the public CI results.
+> **Proof:** Commit `b9ca32476e08d446e9acc47f992757abc084952a`; CI run `50570590266` passed all 12 jobs.
+> **Next:** Record final report publication and its documentation-only CI result; release governance reservations.
 
 ## Scope and architecture
 
@@ -67,4 +67,4 @@ Registering 100 listeners increased measured PHP memory usage by 60,376 bytes in
 
 The workflow matrix covers Ubuntu and Windows with PHP 8.1, 8.2, 8.3, 8.4, and 8.5. A separate Ubuntu job checks the explicit Core provider against Core commit `1f446b3b9553cd14bd47c80d00962fc7eaf964e9`. A Code Audit job scans repository content and checks pushed commit metadata.
 
-The first public CI run has not started yet because the package has not been pushed. No tag or stable release is part of this mission. The initial candidate SHA and final workflow results will be recorded after push.
+The initial candidate was pushed to `main` as `b9ca32476e08d446e9acc47f992757abc084952a` ([commit](https://github.com/gouveatech/events/commit/b9ca32476e08d446e9acc47f992757abc084952a)). GitHub Actions run `50570590266` ([CI run](https://github.com/gouveatech/events/actions/runs/50570590266)) completed successfully: all ten PHP 8.1–8.5 Ubuntu/Windows matrix jobs, the optional Core integration job, and the GouveaTech Code Audit and Git metadata job passed. No tag or stable release was created.
