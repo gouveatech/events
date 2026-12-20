@@ -3,7 +3,7 @@
 > **Retomada:** The synchronous PSR-14 package, optional Core provider, examples, tests, benchmarks, and documentation are implemented and pushed.
 > **Decisions:** Registries are instance-scoped; priorities are stable; Core service listeners resolve within the active scope; dispatch remains synchronous.
 > **Proof:** Commit `b9ca32476e08d446e9acc47f992757abc084952a`; CI run `50570590266` passed all 12 jobs.
-> **Next:** Record final report publication and its documentation-only CI result; release governance reservations.
+> **Status:** Candidate and report are on `main`; no stable tag or release was created.
 
 ## Scope and architecture
 
