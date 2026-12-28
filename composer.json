@@ -2,7 +2,7 @@
   "name": "gouveatech/events",
   "description": "A synchronous, PSR-14 event dispatcher for the GouveaTech PHP Framework.",
   "type": "library",
-  "license": "MIT",
+  "license": "(MIT AND LicenseRef-GouveaTech-Source-Available-1.0)",
   "keywords": ["events", "event-dispatcher", "psr-14", "framework"],
   "homepage": "https://github.com/gouveatech/events",
   "authors": [

@@ -1,6 +1,11 @@
 # Changelog
 
-This project follows Keep a Changelog conventions. Version `v0.1.0` has a stable GitHub Release; initial Packagist registration is pending.
+This project follows Keep a Changelog conventions. The published `v0.1.0` release remains under its original MIT terms.
+
+## [0.2.0] - 2026-12-27
+
+- Apply the approved GouveaTech source-available license terms. The published `v0.1.0` release remains under MIT.
+- No PHP API or runtime requirements changed.
 
 ## [0.1.0] - 2026-12-20
 

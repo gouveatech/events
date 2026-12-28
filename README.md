@@ -83,4 +83,4 @@ This package dispatches trusted objects. It does not authenticate an emitter, au
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+Version `0.2.0` is source-available under the MIT License, Commons Clause 1.0 and GouveaTech Commercial Integration and Attribution Addendum 1.0. It permits free use, study, modification, redistribution and integration into commercial software and paid SaaS products with substantial independent functionality, including where Events contributes substantially to product value. Selling or hosting Events itself, or a substantially equivalent renamed or mechanically modified package, remains restricted. Preserve original notices and identify authorship accurately. The published `v0.1.0` release remains under its original MIT terms. This is not an OSI-approved Open Source license. See [`LICENSE`](LICENSE).
