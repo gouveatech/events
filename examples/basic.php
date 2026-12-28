@@ -5,7 +5,11 @@ declare(strict_types=1);
 use GouveaTech\Events\EventDispatcher;
 use GouveaTech\Events\ListenerRegistry;
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+$autoload = dirname(__DIR__) . '/vendor/autoload.php';
+if (!is_file($autoload)) {
+    $autoload = dirname(__DIR__, 3) . '/autoload.php';
+}
+require $autoload;
 
 final class InvoiceIssued
 {

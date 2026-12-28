@@ -2,6 +2,12 @@
 
 This project follows Keep a Changelog conventions. The published `v0.1.0` release remains under its original MIT terms.
 
+## [0.2.1] - 2026-12-28
+
+- Fix the distributed examples so they find Composer's consumer autoloader when Events is installed as a dependency.
+- Add a regression test that runs both examples in an installed-package layout.
+- Keep the source-available license terms introduced in `v0.2.0`; no public runtime API or dependency changed.
+
 ## [0.2.0] - 2026-12-27
 
 - Apply the approved GouveaTech source-available license terms. The published `v0.1.0` release remains under MIT.

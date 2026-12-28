@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'v0.2.0'
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'v0.2.1'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -29,25 +29,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          release_tag='v0.2.0'
+          release_tag='v0.2.1'
           git fetch origin "refs/tags/${release_tag}:refs/tags/${release_tag}"
           test "$(git cat-file -t "refs/tags/${release_tag}")" = tag
           test "$(git rev-parse "${release_tag}^{commit}")" = "$RELEASE_SHA"
-          grep -q '^## \[0.2.0\] - ' CHANGELOG.md
+          grep -q '^## \[0.2.1\] - ' CHANGELOG.md
 
       - name: Build the distribution archive and checksum
         shell: bash
         run: |
           set -euo pipefail
-          archive='gouveatech-events-v0.2.0.zip'
-          git archive --format=zip --prefix='gouveatech-events-v0.2.0/' --output="$archive" v0.2.0
+          archive='gouveatech-events-v0.2.1.zip'
+          git archive --format=zip --prefix='gouveatech-events-v0.2.1/' --output="$archive" v0.2.1
           sha256sum "$archive" > "$archive.sha256"
           cat > release-notes.md <<'EOF'
-          ## GouveaTech Events v0.2.0
+          ## GouveaTech Events v0.2.1
 
-          Source-available release applying the approved MIT, Commons Clause 1.0 and GouveaTech commercial integration and attribution terms. The published v0.1.0 release remains under its original MIT terms.
+          Patch release fixing the distributed examples so they load Composer's autoloader from an installed consumer project. The source-available terms introduced in v0.2.0 remain in effect; the published v0.1.0 release remains under its original MIT terms.
 
-          - PHP API and runtime requirements are unchanged.
+          - No PHP API or runtime requirements changed.
           - Install with `composer require gouveatech/events:^0.2.0`.
           - See `LICENSE`, `README.md` and `CHANGELOG.md` for the exact terms and version history.
           EOF
@@ -58,9 +58,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view v0.2.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'Release v0.2.0 already exists; refusing to replace it.' >&2
+          if gh release view v0.2.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release v0.2.1 already exists; refusing to replace it.' >&2
             exit 1
           fi
-          gh release create v0.2.0 gouveatech-events-v0.2.0.zip gouveatech-events-v0.2.0.zip.sha256 \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --title 'GouveaTech Events v0.2.0' --notes-file release-notes.md
+          gh release create v0.2.1 gouveatech-events-v0.2.1.zip gouveatech-events-v0.2.1.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title 'GouveaTech Events v0.2.1' --notes-file release-notes.md
