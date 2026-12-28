@@ -2,6 +2,11 @@
 
 This project follows Keep a Changelog conventions. The published `v0.1.0` release remains under its original MIT terms.
 
+## [0.2.2] - 2026-12-28
+
+- `LICENSE` now names this release among the versions it applies to. The license terms are unchanged.
+- PHP code, APIs and behavior are unchanged.
+
 ## [0.2.1] - 2026-12-28
 
 - Fix the distributed examples so they find Composer's consumer autoloader when Events is installed as a dependency.
